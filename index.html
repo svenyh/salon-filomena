@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Filomena – Friseur in Sachsenhagen</title>
+  <meta name="description" content="Salon Filomena in Sachsenhagen – stilvolle Haarschnitte, Colorationen und Frisuren für besondere Anlässe. Termine aktuell telefonisch vereinbaren." />
+  <style>
+    :root{
+      --bg:#f7f3ef;
+      --bg-soft:#fbf8f5;
+      --text:#3c342d;
+      --muted:#74685d;
+      --gold:#c79a5c;
+      --gold-dark:#a97e44;
+      --line:#e7ddd1;
+      --white:#ffffff;
+      --shadow:0 10px 30px rgba(50,35,20,.08);
+      --radius:18px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.5;
+    }
+
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .script{
+      font-family:"Georgia","Times New Roman",serif;
+      font-style:italic;
+      letter-spacing:.2px;
+    }
+
+    /* Header */
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(255,255,255,.95);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(199,154,92,.12);
+    }
+
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:86px;
+    }
+
+    .brand{
+      font-size:2rem;
+      font-weight:700;
+      color:#6a4a2b;
+      letter-spacing:.3px;
+      white-space:nowrap;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      font-size:1rem;
+      color:var(--muted);
+    }
+
+    .nav a{
+      position:relative;
+      padding:4px 0;
+    }
+
+    .nav a:hover::after,
+    .nav a:focus-visible::after{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:-6px;
+      height:2px;
+      background:var(--gold);
+      border-radius:99px;
+    }
+
+    .phone-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:var(--gold);
+      color:var(--white);
+      padding:14px 18px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .phone-btn:hover{background:var(--gold-dark)}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(90deg, rgba(40,29,20,.42) 0%, rgba(40,29,20,.26) 36%, rgba(40,29,20,.12) 56%, rgba(40,29,20,.06) 100%),
+        url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height:640px;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero-inner{
+      padding:86px 0 88px;
+      color:#fff;
+      width:min(760px, 100%);
+    }
+
+    .eyebrow{
+      display:inline-block;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.28);
+      padding:8px 14px;
+      border-radius:999px;
+      margin-bottom:18px;
+      font-size:.95rem;
+      backdrop-filter: blur(8px);
+    }
+
+    h1{
+      margin:0 0 12px 0;
+      font-size:clamp(2.6rem, 6vw, 5.1rem);
+      line-height:.98;
+      letter-spacing:.2px;
+      text-shadow:0 2px 14px rgba(0,0,0,.18);
+    }
+
+    .hero p{
+      font-size:clamp(1.05rem, 2vw, 1.35rem);
+      max-width:620px;
+      color:rgba(255,255,255,.96);
+      margin:0 0 28px 0;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:54px;
+      padding:0 22px;
+      border-radius:12px;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--gold);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-primary:hover{background:var(--gold-dark)}
+
+    .btn-secondary{
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.34);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.18);
+    }
+
+    /* Highlights */
+    .highlights{
+      margin-top:-36px;
+      position:relative;
+      z-index:2;
+    }
+
+    .highlight-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .highlight{
+      background:rgba(255,255,255,.96);
+      border:1px solid #f0e5d8;
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:22px 20px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .icon{
+      width:46px;
+      height:46px;
+      flex:0 0 46px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(180deg, #d7ad71, #b98642);
+      color:#fff;
+      font-size:1.15rem;
+      font-weight:700;
+    }
+
+    .highlight strong{
+      display:block;
+      font-size:1.05rem;
+      margin-bottom:2px;
+    }
+
+    .highlight span{
+      color:var(--muted);
+      font-size:.96rem;
+    }
+
+    /* Sections */
+    section{
+      padding:84px 0;
+    }
+
+    .section-head{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .section-head .script{
+      font-size:clamp(2rem, 4vw, 3rem);
+      color:#5a4030;
+    }
+
+    .section-head p{
+      margin:8px auto 0;
+      color:var(--muted);
+      max-width:720px;
+      font-size:1.05rem;
+    }
+
+    .services{
+      background:linear-gradient(180deg, var(--bg-soft), #f5f0eb);
+    }
+
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:24px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid #f0e6da;
+    }
+
+    .card .img-wrap{
+      aspect-ratio: 4 / 3;
+      overflow:hidden;
+      background:#eee;
+    }
+
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .4s ease;
+    }
+
+    .card:hover img{
+      transform:scale(1.04);
+    }
+
+    .card-content{
+      padding:20px 18px 22px;
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:1.2rem;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    /* About */
+    .about-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .about-copy{
+      background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.88));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:22px;
+      padding:34px;
+    }
+
+    .about-copy .script{
+      font-size:clamp(1.9rem, 3vw, 2.6rem);
+      color:#5e4232;
+      margin-bottom:10px;
+      display:block;
+    }
+
+    .about-copy h2{
+      margin:0 0 18px;
+      font-size:2rem;
+    }
+
+    .about-copy p{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:1.02rem;
+    }
+
+    .about-image{
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      min-height:420px;
+    }
+
+    .about-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* Testimonial */
+    .testimonials{
+      background:linear-gradient(180deg, #f9f6f3, #f2ece6);
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:22px;
+    }
+
+    .quote{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px 22px;
+      box-shadow:var(--shadow);
+    }
+
+    .stars{
+      color:var(--gold);
+      font-size:1.05rem;
+      letter-spacing:2px;
+      margin-bottom:12px;
+    }
+
+    .quote p{
+      margin:0 0 12px;
+      color:#4d433a;
+    }
+
+    .quote strong{
+      color:var(--muted);
+      font-size:.97rem;
+    }
+
+    /* CTA */
+    .cta{
+      padding-top:0;
+    }
+
+    .cta-box{
+      background:linear-gradient(135deg, #6e4d2c, #b78649);
+      border-radius:24px;
+      padding:34px;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      box-shadow:var(--shadow);
+    }
+
+    .cta-box h2{
+      margin:0 0 8px;
+      font-size:clamp(1.8rem, 3vw, 2.4rem);
+    }
+
+    .cta-box p{
+      margin:0;
+      color:rgba(255,255,255,.92);
+      max-width:740px;
+    }
+
+    /* Footer */
+    .site-footer{
+      margin-top:86px;
+      background:linear-gradient(180deg, #6a4a2b, #4f3721);
+      color:#fff;
+      padding:34px 0;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.2fr 1fr 1fr;
+      gap:26px;
+    }
+
+    .footer-box h3{
+      margin:0 0 12px;
+      font-size:1.1rem;
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a{
+      margin:0 0 8px;
+      color:rgba(255,255,255,.92);
+      font-size:.98rem;
+    }
+
+    .footer-box ul{
+      padding:0;
+      margin:0;
+      list-style:none;
+    }
+
+    .small-note{
+      margin-top:14px;
+      font-size:.9rem;
+      color:rgba(255,255,255,.78);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px){
+      .service-grid{grid-template-columns:repeat(2, 1fr)}
+      .testimonial-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+
+    @media (max-width: 840px){
+      .header-inner{
+        min-height:auto;
+        padding:16px 0;
+        flex-wrap:wrap;
+      }
+
+      .nav{
+        order:3;
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:16px 20px;
+        padding-bottom:4px;
+      }
+
+      .brand{
+        font-size:2.1rem;
+        width:100%;
+        text-align:center;
+      }
+
+      .phone-btn{
+        margin:0 auto;
+      }
+
+      .hero{
+        min-height:560px;
+        background-position:68% center;
+      }
+
+      .highlight-grid{
+        grid-template-columns:1fr;
+      }
+
+      .cta-box{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .container{
+        width:min(var(--max), calc(100% - 22px));
+      }
+
+      section{
+        padding:64px 0;
+      }
+
+      .hero-inner{
+        padding:66px 0 74px;
+      }
+
+      h1{
+        font-size:clamp(2.35rem, 10vw, 3.5rem);
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .service-grid{
+        grid-template-columns:1fr;
+        gap:18px;
+      }
+
+      .about-copy{
+        padding:24px;
+      }
+
+      .about-image{
+        min-height:320px;
+      }
+
+      .cta-box{
+        padding:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand script">Salon Filomena</a>
+
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#bewertungen">Bewertungen</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <a class="phone-btn" href="tel:+4957257064180">☎ Termin telefonisch vereinbaren</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <span class="eyebrow">Willkommen bei Salon Filomena</span>
+          <h1 class="script">Schönheit &amp; Stil</h1>
+          <p>Ihr Friseursalon in Sachsenhagen für moderne Haarschnitte, gepflegte Colorationen und Frisuren mit persönlicher Beratung.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+4957257064180">Jetzt telefonisch anrufen</a>
+            <a class="btn btn-secondary" href="#leistungen">Leistungen ansehen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="highlights">
+      <div class="container">
+        <div class="highlight-grid">
+          <div class="highlight">
+            <div class="icon">✂</div>
+            <div>
+              <strong>Individuelle Beratung</strong>
+              <span>Persönlich, ehrlich und passend zu Ihrem Stil.</span>
+            </div>
+          </div>
+
+          <div class="highlight">
+            <div class="icon">★</div>
+            <div>
+              <strong>Professionelles Styling</strong>
+              <span>Von klassisch bis modern – mit Blick fürs Detail.</span>
+            </div>
+          </div>
+
+          <div class="highlight">
+            <div class="icon">❤</div>
+            <div>
+              <strong>Angenehme Atmosphäre</strong>
+              <span>Entspannt ankommen und gepflegt wieder gehen.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="services" id="leistungen">
+      <div class="container">
+        <div class="section-head">
+          <div class="script">Unsere Leistungen</div>
+          <p>Ein gepflegter Look beginnt mit einem guten Gefühl. Hier sehen Sie die wichtigsten Leistungen auf einen Blick.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Friseurwerkzeuge auf einem Tisch" />
+            </div>
+            <div class="card-content">
+              <h3>Haarschnitte &amp; Styling</h3>
+              <p>Moderne und klassische Schnitte für Damen, Herren und alle, die Wert auf ein gepflegtes Ergebnis legen.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="Coloration beim Friseur" />
+            </div>
+            <div class="card-content">
+              <h3>Colorationen</h3>
+              <p>Frische Farben, natürliche Akzente und typgerechte Farbberatung für Ihren neuen Look.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?auto=format&fit=crop&w=900&q=80" alt="Festliche Hochsteckfrisur" />
+            </div>
+            <div class="card-content">
+              <h3>Hochsteckfrisuren</h3>
+              <p>Elegante Frisuren für Feiern, besondere Anlässe und Momente, an die man sich gern erinnert.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=900&q=80" alt="Beauty und Styling im Salon" />
+            </div>
+            <div class="card-content">
+              <h3>Pflege &amp; Finish</h3>
+              <p>Schönes Haar braucht die richtige Pflege – für Glanz, Frische und ein sauberes Finish.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ueber-uns">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="script">Über uns</span>
+            <h2>Ihr Friseurteam mit Herz</h2>
+            <p>Bei Salon Filomena stehen persönliche Beratung, ein gepflegtes Handwerk und eine angenehme Atmosphäre im Mittelpunkt.</p>
+            <p>Ob frischer Schnitt, neue Farbe oder Styling für einen besonderen Anlass – wir nehmen uns Zeit für Ihren Wunsch und Ihren Stil.</p>
+            <p>Unser Ziel ist ein Ergebnis, mit dem Sie sich wohlfühlen und gern wiederkommen.</p>
+            <a class="btn btn-primary" href="tel:+4957257064180" style="margin-top:10px;">Termin telefonisch vereinbaren</a>
+          </div>
+
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="Zwei freundliche Mitarbeiterinnen im Salon" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="bewertungen">
+      <div class="container">
+        <div class="section-head">
+          <div class="script">Das sagen unsere Kundinnen und Kunden</div>
+          <p>Eine warme Atmosphäre und persönliche Betreuung machen oft den Unterschied.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="quote">
+            <div class="stars">★★★★★</div>
+            <p>„Sehr freundlich, entspannte Atmosphäre und ein Ergebnis, mit dem ich wirklich zufrieden war.“</p>
+            <strong>— Kundin</strong>
+          </article>
+
+          <article class="quote">
+            <div class="stars">★★★★★</div>
+            <p>„Schöner Salon, angenehme Beratung und ein Styling, das genau zu mir gepasst hat.“</p>
+            <strong>— Kundin</strong>
+          </article>
+
+          <article class="quote">
+            <div class="stars">★★★★★</div>
+            <p>„Man fühlt sich willkommen und gut aufgehoben. Ich komme gern wieder.“</p>
+            <strong>— Kunde</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Termin aktuell nur telefonisch</h2>
+            <p>Zurzeit erfolgt die Terminvereinbarung direkt per Telefon. So können Wünsche, Zeiten und Rückfragen am schnellsten abgestimmt werden.</p>
+          </div>
+          <a class="btn btn-secondary" href="tel:+4957257064180" style="border-color:rgba(255,255,255,.5);">☎ Jetzt anrufen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontakt">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-box">
+          <h3>Salon Filomena</h3>
+          <p>Bergtrift 6<br>31553 Sachsenhagen</p>
+          <p>Telefon: <a href="tel:+4957257064180">05725 / 7064180</a></p>
+          <p class="small-note">Stand mit öffentlich auffindbaren Kontaktdaten und Öffnungszeiten ergänzt.</p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Öffnungszeiten</h3>
+          <ul>
+            <li>Mo: 09:00 – 13:00 Uhr, 14:00 – 18:00 Uhr</li>
+            <li>Di: 09:00 – 13:00 Uhr, 14:00 – 18:00 Uhr</li>
+            <li>Mi: 09:00 – 13:00 Uhr, 14:00 – 18:00 Uhr</li>
+            <li>Do: 09:00 – 13:00 Uhr, 14:00 – 18:00 Uhr</li>
+            <li>Fr: 09:00 – 13:00 Uhr, 14:00 – 18:00 Uhr</li>
+            <li>Sa: 08:00 – 13:00 Uhr</li>
+            <li>So: geschlossen</li>
+          </ul>
+        </div>
+
+        <div class="footer-box">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#ueber-uns">Über uns</a></li>
+            <li><a href="#bewertungen">Bewertungen</a></li>
+            <li><a href="tel:+4957257064180">Termin telefonisch vereinbaren</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
